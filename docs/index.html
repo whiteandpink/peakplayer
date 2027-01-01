@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeakPlayer — Windows 视频播放器</title>
+<meta name="description" content="PeakPlayer 是一款面向 Windows 的本地视频播放器，基于 Tauri 与 libmpv 构建，支持硬件解码、HDR 与 DLNA 投送。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Peak<span>Player</span></div>
+    <a class="navlink" href="index.html">首页</a>
+    <a class="navlink" href="privacy.html">隐私政策</a>
+    <a class="navlink" href="support.html">支持</a>
+    <a class="navlink" href="https://github.com/whiteandpink/peakplayer">GitHub</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>轻量、干净、不打扰的<br>Windows 视频播放器</h1>
+    <p class="lead">PeakPlayer 面向本地播放场景：打开就能放，没有广告、没有强制登录、不拖家带口装一堆运行库。</p>
+
+    <a class="cta" href="support.html">获取安装方式</a>
+    <a class="cta ghost" href="https://github.com/whiteandpink/peakplayer">查看仓库</a>
+
+    <h2>主要特性</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>硬件解码</h3>
+        <p>基于 libmpv 与 FFmpeg，支持 DXVA / D3D11 硬解，4K 高码率素材也能稳住帧率。</p>
+      </div>
+      <div class="card">
+        <h3>HDR 与色彩管理</h3>
+        <p>可识别 HDR10 素材，按系统显示能力做色调映射，暗部不再糊成一片。</p>
+      </div>
+      <div class="card">
+        <h3>字幕友好</h3>
+        <p>外挂 SRT / ASS 字幕、自动匹配同名字幕、字幕时间轴微调与字体字号独立设置。</p>
+      </div>
+      <div class="card">
+        <h3>DLNA 投送</h3>
+        <p>在局域网内把本地片源推送到电视或投影上播放，不用再拷贝 U 盘。</p>
+      </div>
+      <div class="card">
+        <h3>零广告零追踪</h3>
+        <p>不含广告 SDK、不含统计埋点，不要求账号。播放记录只存在你自己的电脑上。</p>
+      </div>
+      <div class="card">
+        <h3>MSIX 封装</h3>
+        <p>以 MSIX 包分发，安装与卸载干净，不写注册表残留、不常驻后台。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <p><strong>开源组件声明：</strong>PeakPlayer 在本地调用 libmpv（LGPL-2.1）、FFmpeg（LGPL-2.1）、libmpv-wrapper（LGPL-2.1）、Tauri（MIT / Apache-2.0）。各组件的许可证全文与对应源码位置见仓库内的 <code>THIRD-PARTY-NOTICES.txt</code> 与 <code>licenses/</code> 目录。</p>
+    </div>
+
+    <h2>系统要求</h2>
+    <ul>
+      <li>Windows 10 1809（build 17763）及以上，建议 Windows 11</li>
+      <li>4 GB 内存以上；播放 4K HDR 建议 8 GB 以上</li>
+      <li>需要一块支持硬件解码的显卡以获得完整性能</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    PeakPlayer · <a href="privacy.html">隐私政策</a> · <a href="support.html">支持与反馈</a> · <a href="https://github.com/whiteandpink/peakplayer/issues">问题反馈</a><br>
+    本页面由 GitHub Pages 托管。
+  </div>
+</footer>
+
+</body>
+</html>
