@@ -42,16 +42,18 @@
     <h2>2. 保存在你本机的数据</h2>
     <p>应用的设置项（音量、字幕样式、窗口尺寸、播放位置等）与播放记录保存在本机用户目录（Windows 应用数据目录下的 PeakPlayer 文件夹内）。这些数据：</p>
     <ul>
-      <li>不会被上传到任何服务器</li>
-      <li>仅在卸载应用或手动清理时一并删除</li>
-      <li>你可以随时在文件管理器中直接删除</li>
+      <li>不会被上传到开发者的服务器</li>
+      <li>你添加的 SMB / WebDAV 服务器地址与用户名保存在本机；服务器密码保存在 Windows 凭据管理器中，不以明文写入应用的本地记录。旧版本曾把 WebDAV 密码保存在本地记录中，新版启动时会将其迁移到凭据管理器并删除本地明文；迁移失败时明文会暂时保留，并在下次启动时重试迁移</li>
+      <li>删除已添加的服务器时，应用会同时删除凭据管理器中对应的凭据；如删除失败，凭据可能仍留在凭据管理器中，可在 Windows 凭据管理器中手动删除</li>
+      <li>卸载应用不保证删除上述本地记录、缩略图缓存、截图或凭据管理器中的凭据；如需彻底清除，请在卸载后自行删除这些本地数据</li>
     </ul>
 
     <h2>3. 网络访问</h2>
     <p>PeakPlayer 在不联网的情况下即可完成全部本地播放功能。仅在以下情形会产生网络请求，且均由你主动触发：</p>
     <ul>
       <li><strong>播放网络视频：</strong>当你打开 HTTP / HLS / DASH 等网络串流地址时，应用会直接连接该地址。数据只在你与该服务器之间传输，不经过我们的服务器。</li>
-      <li><strong>DLNA 投送与接收：</strong>在局域网内发现设备、向电视或接收端推送片源时，应用会使用本地网络进行广播与传输。这是局域网内的点对点通信。</li>
+      <li><strong>SMB / WebDAV 网络播放：</strong>应用只连接你主动添加的 SMB / WebDAV 服务器，以浏览并播放你的视频；登录凭据只用于登录你添加的那台服务器，不会发送给开发者。使用 http 地址的 WebDAV 时传输不加密（登录凭据也随之以可还原的编码形式传输），建议优先使用 https 或可信的局域网；SMB 连接的加密取决于服务器与 Windows 的协商结果，同样建议只在可信局域网内使用。网络播放时应用会在本机（127.0.0.1）开一个本地代理转发视频流，该代理不对外提供服务。</li>
+      <li><strong>DLNA：</strong>当你打开「网络」页或点击重新发现时，应用会在你的局域网内发送 DLNA/UPnP 发现广播，以列出可用的媒体设备，之后只连接你选择的那台设备。</li>
     </ul>
     <p>我们不使用任何远程配置服务、不向任何服务器上报使用情况。应用不会在后台自行联网。</p>
 
@@ -78,8 +80,10 @@
     <hr>
 
     <h2>English Summary</h2>
-    <p>PeakPlayer is a fully local video player for Windows. We do not collect, store, or transmit any personal data. There is no account system, no advertising SDK, no analytics SDK and no crash-reporting service. Playback settings and history are stored locally on your device and are removed when you uninstall the app.</p>
-    <p>Network access occurs only when you open a network stream yourself, or when you use DLNA casting on your local network. No data passes through any server operated by us.</p>
+    <p>PeakPlayer is a fully local video player for Windows. The developer does not collect your personal data through the app. There is no account system, no advertising SDK, no analytics SDK and no crash-reporting service. Playback settings and history are stored only on your PC.</p>
+    <p><strong>SMB / WebDAV servers and credentials:</strong> the addresses and usernames of servers you add are stored locally on your PC. Server passwords are stored in Windows Credential Manager, not in plain text in the app's local records. Older versions stored WebDAV passwords in local records; current versions migrate them into Credential Manager on startup and delete the local plain text, and if migration fails the plain text is kept temporarily and migration is retried on the next launch. The app connects only to SMB / WebDAV servers you add, to browse and play your videos, and your sign-in credentials are used only to sign in to the server you added — they are never sent to the developer. WebDAV traffic to an http address is not encrypted (sign-in credentials travel in a reversible encoding), so https or a trusted local network is recommended; SMB encryption depends on negotiation between the server and Windows, so a trusted local network is likewise recommended. For network playback the app runs a local proxy on your own PC (127.0.0.1) to relay the video stream; it does not serve anything externally.</p>
+    <p>Deleting an added server also deletes its saved credentials from Credential Manager; if that deletion fails, the credentials may remain there and can be removed manually in Windows Credential Manager. Uninstalling the app does not guarantee removal of local records, thumbnail caches, screenshots, or credentials in Credential Manager; delete them yourself after uninstalling if you want them fully removed.</p>
+    <p>Network access otherwise occurs only when you open a network stream yourself. DLNA is the exception: when you open the Network page or rescan, the app sends DLNA/UPnP discovery broadcasts on your local network to list available media devices, and then connects only to the device you select. No data passes through any server operated by the developer.</p>
     <p>The app accesses only the media and subtitle files you explicitly open. Bundled open-source components (libmpv, FFmpeg, Tauri) run locally and have no data-collection capability.</p>
     <p>Questions about this policy: email <a href="mailto:878124596@qq.com">878124596@qq.com</a>, or open an issue at <a href="https://github.com/whiteandpink/peakplayer/issues">github.com/whiteandpink/peakplayer</a> (issues are public — do not post logs or screenshots containing private paths or file names).</p>
   </div>
