@@ -1,0 +1,33 @@
+PeakPlayer — Third-Party Notices / 第三方声明
+==============================================
+
+PeakPlayer uses the following open-source components. The two DLLs in the
+lib folder are separate, replaceable files.
+
+1. libmpv (mpv) — lib/libmpv-2.dll
+   License: GNU Lesser General Public License v2.1 or later (LGPL build,
+   compiled without GPL components). Full license text: licenses/LGPL-2.1.txt
+   Source code: https://github.com/mpv-player/mpv (mpv v0.42.0)
+   Windows LGPL build by zhongfly: https://github.com/zhongfly/mpv-winbuild
+   libmpv internally uses FFmpeg (LGPL v2.1 or later):
+   https://ffmpeg.org — source: https://github.com/FFmpeg/FFmpeg
+
+2. libmpv-wrapper — lib/libmpv-wrapper.dll
+   License: GNU Lesser General Public License v2.1
+   Full license text: licenses/LGPL-2.1.txt
+   Source code: https://github.com/nini22P/libmpv-wrapper
+
+3. tauri-plugin-libmpv
+   License: Mozilla Public License 2.0
+   Source code: https://github.com/nini22P/tauri-plugin-libmpv
+
+4. Tauri framework
+   License: MIT / Apache License 2.0
+   Source code: https://github.com/tauri-apps/tauri
+
+You may replace lib/libmpv-2.dll and lib/libmpv-wrapper.dll with your own
+builds of the same components. Corresponding source code is available from
+the project pages above.
+
+PeakPlayer 使用上述开源组件。lib 文件夹中的两个 DLL 为独立可替换文件；
+许可证全文见 licenses/LGPL-2.1.txt，对应源码见上方各项目主页。
