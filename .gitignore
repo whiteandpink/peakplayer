@@ -1,0 +1,71 @@
+# =========================================================
+# PeakPlayer 仓库忽略规则
+# 原则：源码和站点进仓，二进制、证书、私人文件不进仓
+# =========================================================
+
+# ---- 大文件 / 二进制（关键）----
+# libmpv-2.dll 约 99 MB，GitHub 单文件超过 100 MB 直接拒收，
+# 超过 50 MB 就会警告且仓库体积不可逆。
+# 发布时请从 THIRD-PARTY-NOTICES.txt 里的上游地址获取对应构建。
+lib/
+*.dll
+*.exe
+*.msi
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.zip
+
+# ---- 签名与证书（绝对不进仓）----
+*.pfx
+*.p12
+*.cer
+*.crt
+*.key
+*.pem
+*.pvk
+*.snk
+
+# ---- 敏感配置 ----
+.env
+.env.*
+!.env.example
+secrets.*
+*credentials*
+*账号*
+*密码*
+
+# ---- 构建产物 ----
+node_modules/
+dist/
+build/
+out/
+target/
+src-tauri/target/
+.vite/
+*.log
+*.pdb
+*.ilk
+
+# ---- 编辑器与系统 ----
+.vs/
+.idea/
+.vscode/
+!.vscode/extensions.json
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 临时文件 ----
+*.tmp
+*.bak
+*~$*
+*.part
+
+# ---- 本地临时测试素材 ----
+# 录屏、测试片源、截图草稿不要提交
+/testdata/
+/samples/
+*.mp4
+*.mkv
